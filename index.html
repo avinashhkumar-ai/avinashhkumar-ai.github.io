@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,16 +14,1720 @@
       content="Driving user engagement, ad monetization (+60% revenue growth), and AI-powered content workflows across high-scale consumer apps."
     />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              display: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+      }
+      .font-display {
+        font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      }
+      .font-mono {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+      }
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background: #ffffff !important;
+          color: #0f172a !important;
+        }
+        section,
+        article {
+          break-inside: avoid;
+        }
+      }
+    </style>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600/15 selection:text-slate-950">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600/15 selection:text-slate-950">
+    <!-- 3-ZONE TOP BAR -->
+    <header class="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-[1280px] items-center justify-between gap-8 px-4 py-3.5 sm:px-8">
+        <button
+          type="button"
+          onclick="switchView('cv'); window.scrollTo({ top: 0, behavior: 'smooth' });"
+          class="font-display text-lg font-bold tracking-tight text-slate-950 whitespace-nowrap shrink-0"
+        >
+          Avinash Kumar
+        </button>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <button
+            type="button"
+            onclick="navigateToSection('impact')"
+            class="hover:text-slate-950 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Impact
+          </button>
+          <button
+            type="button"
+            onclick="navigateToSection('featured-project')"
+            class="font-semibold text-indigo-700 hover:text-indigo-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Featured Projects
+          </button>
+          <button
+            type="button"
+            onclick="navigateToSection('experience')"
+            class="hover:text-slate-950 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Experience
+          </button>
+          <button
+            type="button"
+            onclick="navigateToSection('skills')"
+            class="hover:text-slate-950 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Skills
+          </button>
+          <button
+            type="button"
+            id="nav-dashboard-btn"
+            onclick="switchView('dashboard')"
+            class="hover:text-indigo-700 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+          >
+            Visitor Analytics
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onclick="handlePrintCV()"
+            class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-600/25 ring-1 ring-indigo-500 transition-all hover:bg-indigo-700 hover:shadow-lg whitespace-nowrap shrink-0"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Save as PDF
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CV VIEW -->
+    <main id="cv-view" class="pb-20">
+      <!-- 1. EXECUTIVE DARK HERO STAGE -->
+      <section
+        id="hero"
+        data-track-section="Hero"
+        class="relative overflow-hidden bg-[#0B1120] text-white"
+        style="
+          background-image:
+            radial-gradient(circle at 80% 15%, rgba(79, 70, 229, 0.24), transparent 48%),
+            linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+          background-size: 100% 100%, 48px 48px, 48px 48px;
+        "
+      >
+        <div class="mx-auto max-w-[1200px] px-4 py-12 sm:px-8 sm:py-16 lg:px-10">
+          <div class="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
+            <!-- Left Pitch -->
+            <div class="flex flex-col justify-between lg:col-span-7">
+              <div>
+                <p class="text-xs font-semibold tracking-wide text-indigo-300">
+                  Product Operations · Growth Marketing · AI Workflow Automation
+                </p>
+                <h1 class="font-display mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[58px] lg:leading-[1.05]">
+                  Avinash Kumar
+                </h1>
+                <p class="mt-4 text-base font-medium text-slate-200 sm:text-lg">
+                  Product Operations, Growth &amp; AI Automation Specialist | 5+ Yrs Digital Ecosystem Experience
+                </p>
+                <p class="mt-4 max-w-[60ch] text-[15px] leading-[1.7] text-slate-300">
+                  Driving user engagement, ad monetization (+60% revenue growth), and AI-powered content
+                  workflows across high-scale consumer apps.
+                </p>
+
+                <!-- Contact Strip (Privacy Safe: No DOB/Age/Street/Passing Years) -->
+                <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-y border-slate-800 py-4 text-xs text-slate-300">
+                  <span class="inline-flex items-center gap-1.5 font-medium text-white">
+                    <svg class="h-3.5 w-3.5 text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    Noida / Delhi NCR (Open to Relocation &amp; Remote)
+                  </span>
+                  <span class="text-slate-700">|</span>
+                  <button
+                    type="button"
+                    onclick="copyEmail()"
+                    class="inline-flex items-center gap-1.5 font-medium text-slate-200 hover:text-white transition-colors"
+                  >
+                    <svg class="h-3.5 w-3.5 text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect width="20" height="16" x="2" y="4" rx="2" />
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                    </svg>
+                    <span>nil.avipriya717@gmail.com</span>
+                    <span id="copy-email-badge" class="text-[11px] text-emerald-400 hidden">Copied</span>
+                  </button>
+                  <span class="text-slate-700">|</span>
+                  <a
+                    href="tel:+919560812732"
+                    onclick="logVisitorEvent('phone_click', 'Clicked phone number')"
+                    class="inline-flex items-center gap-1.5 font-mono font-medium tabular-nums text-slate-200 hover:text-white transition-colors"
+                  >
+                    <svg class="h-3.5 w-3.5 text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    +91 9560812732
+                  </a>
+                  <span class="text-slate-700">|</span>
+                  <a
+                    href="https://www.linkedin.com/in/avinashh-kumar-53ba63163/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="logVisitorEvent('linkedin_click', 'Opened LinkedIn profile')"
+                    class="inline-flex items-center gap-1.5 rounded-md bg-[#0A66C2] px-2.5 py-1 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#004182]"
+                  >
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                    <span>LinkedIn Profile</span>
+                    <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="no-print mt-8 flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onclick="handlePrintCV()"
+                  class="inline-flex items-center gap-2 rounded-lg bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/35 ring-1 ring-indigo-300/60 transition-all hover:bg-indigo-400 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
+                >
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Save as PDF
+                </button>
+                <a
+                  href="#featured-project"
+                  class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg ring-1 ring-white transition-all hover:bg-indigo-50 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
+                >
+                  Explore Live AI &amp; FB Project
+                  <svg class="h-4 w-4 shrink-0 text-indigo-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  onclick="switchView('dashboard')"
+                  class="inline-flex items-center gap-2 rounded-lg border border-indigo-400/70 bg-indigo-950/90 px-4 py-2.5 text-sm font-semibold text-indigo-100 shadow-md transition-all hover:bg-indigo-600 hover:border-indigo-300 hover:text-white whitespace-nowrap shrink-0"
+                >
+                  Visitor Analytics
+                </button>
+              </div>
+
+              <div class="no-print mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+                <span>HR / ATS option:</span>
+                <button
+                  type="button"
+                  onclick="downloadPlainCvPdf('Hero Quick Link')"
+                  class="inline-flex items-center gap-1.5 font-semibold text-indigo-300 underline decoration-indigo-400/60 underline-offset-4 hover:text-white transition-colors"
+                >
+                  Download Plain CV (PDF)
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Interactive Widget: Instant Role-Fit Brief -->
+            <div class="no-print lg:col-span-5">
+              <div class="flex h-full flex-col justify-between rounded-2xl border border-indigo-500/40 bg-slate-900/90 p-6 shadow-xl backdrop-blur-sm">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-base font-semibold text-white">Ask About My Role Fit</h2>
+                    <span class="font-mono text-[11px] text-indigo-300">Instant Matcher</span>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    Click a role preset or type a requirement to see how Avinash’s +60% revenue track
+                    record, 6-state operations, and n8n pipelines match your role.
+                  </p>
+
+                  <div class="mt-4 flex flex-wrap gap-2" id="fit-chips">
+                    <button
+                      type="button"
+                      onclick="runRoleFitPreset('product-ops', this)"
+                      class="fit-chip rounded-lg border border-indigo-400/40 bg-slate-950/90 px-3 py-1.5 text-xs font-semibold text-indigo-100 transition-all hover:border-indigo-300 hover:bg-indigo-600/80 hover:text-white whitespace-nowrap shrink-0"
+                    >
+                      Fit for Product Operations?
+                    </button>
+                    <button
+                      type="button"
+                      onclick="runRoleFitPreset('growth-marketing', this)"
+                      class="fit-chip rounded-lg border border-indigo-400/40 bg-slate-950/90 px-3 py-1.5 text-xs font-semibold text-indigo-100 transition-all hover:border-indigo-300 hover:bg-indigo-600/80 hover:text-white whitespace-nowrap shrink-0"
+                    >
+                      Fit for Growth Marketing?
+                    </button>
+                    <button
+                      type="button"
+                      onclick="runRoleFitPreset('ai-automation', this)"
+                      class="fit-chip rounded-lg border border-indigo-400/40 bg-slate-950/90 px-3 py-1.5 text-xs font-semibold text-indigo-100 transition-all hover:border-indigo-300 hover:bg-indigo-600/80 hover:text-white whitespace-nowrap shrink-0"
+                    >
+                      Fit for AI Automation Lead?
+                    </button>
+                  </div>
+
+                  <form onsubmit="handleCustomFitSubmit(event)" class="mt-4 flex items-center gap-2">
+                    <input
+                      id="fit-query-input"
+                      type="text"
+                      placeholder="Paste a role requirement or keyword..."
+                      class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:border-indigo-400 focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      class="rounded-lg bg-indigo-500 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-500/25 ring-1 ring-indigo-400/50 transition-all hover:bg-indigo-400 whitespace-nowrap shrink-0"
+                    >
+                      Check Fit
+                    </button>
+                  </form>
+                </div>
+
+                <div
+                  id="fit-answer-box"
+                  class="mt-4 rounded-xl border border-slate-800 bg-slate-950/90 p-4 min-h-[140px] text-xs leading-relaxed text-slate-300 whitespace-pre-line"
+                >
+                  Select a quick-fit chip above or enter a keyword (such as "n8n", "monetization", "SEO", or "Inshorts") to view an instant executive fit summary.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. KEY BUSINESS IMPACT -->
+          <div id="impact" data-track-section="Impact" class="mt-12 border-t border-slate-800 pt-10">
+            <p class="text-xs font-semibold tracking-wide text-indigo-300">01. Key Business Impact</p>
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="rounded-xl border border-slate-800 bg-slate-900/75 p-5 transition-colors hover:border-indigo-500/60">
+                <p class="font-mono text-2xl font-semibold tracking-tight text-white tabular-nums sm:text-3xl">+60%</p>
+                <p class="mt-1.5 text-sm font-semibold text-indigo-300">Ad Revenue</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+                  Scaled state-app monetization via strategic event-led ad planning at Inshorts.
+                </p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/75 p-5 transition-colors hover:border-indigo-500/60">
+                <p class="font-mono text-2xl font-semibold tracking-tight text-white tabular-nums sm:text-3xl">6 States / 12 Districts</p>
+                <p class="mt-1.5 text-sm font-semibold text-indigo-300">Operational Scale</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+                  Managed high-scale digital operations, creator onboarding &amp; compliance.
+                </p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/75 p-5 transition-colors hover:border-indigo-500/60">
+                <p class="font-mono text-2xl font-semibold tracking-tight text-white tabular-nums sm:text-3xl">~90%</p>
+                <p class="mt-1.5 text-sm font-semibold text-indigo-300">Time Saved</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+                  Built an end-to-end autonomous AI social publishing pipeline using n8n &amp; LLMs.
+                </p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/75 p-5 transition-colors hover:border-indigo-500/60">
+                <p class="font-mono text-2xl font-semibold tracking-tight text-white tabular-nums sm:text-3xl">5+ Years</p>
+                <p class="mt-1.5 text-sm font-semibold text-indigo-300">Experience</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
+                  Proven track record across consumer tech, SEO, video, and bilingual markets.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN BODY -->
+      <div class="mx-auto max-w-[1200px] px-4 sm:px-8 lg:px-10">
+        <!-- 3. FEATURED PROJECTS & FACEBOOK PAGE SPOTLIGHT -->
+        <section id="featured-project" data-track-section="AI Project" class="border-b border-slate-200 py-14">
+          <div class="rounded-3xl border-2 border-indigo-600/30 bg-gradient-to-b from-indigo-50/70 via-white to-slate-50/40 p-5 sm:p-8 shadow-sm">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p class="text-xs font-semibold tracking-wide text-indigo-700">
+                  02. Featured Projects &amp; Live AI Case Study
+                </p>
+                <h2 class="font-display mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+                  Autonomous AI Content &amp; Social Media Publishing Pipeline
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onclick="switchView('dashboard', 'projects')"
+                class="no-print inline-flex items-center gap-2 rounded-lg bg-slate-950 px-4 py-2.5 text-xs font-semibold text-white shadow-md transition-all hover:bg-indigo-700 hover:shadow-lg whitespace-nowrap shrink-0"
+              >
+                Edit / Upload Work
+              </button>
+            </div>
+
+            <!-- Main Highlighted Project Card -->
+            <div class="mt-6 overflow-hidden rounded-2xl border-2 border-indigo-600 bg-white shadow-xl shadow-indigo-950/10">
+              <!-- Top Facebook Page Recognition Bar -->
+              <div class="flex flex-wrap items-center justify-between gap-3 bg-[#0B1120] px-6 py-3.5 text-white">
+                <div class="flex items-center gap-2.5">
+                  <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="12" fill="#1877F2" />
+                    <path d="M15.12 15.46l.53-3.46h-3.32V9.75c0-.95.46-1.87 1.95-1.87h1.51V4.94s-1.37-.23-2.68-.23c-2.74 0-4.53 1.66-4.53 4.66v2.63H5.53v3.46h3.05V23.8a12.1 12.1 0 003.75 0v-8.34h2.79z" fill="#FFFFFF" />
+                  </svg>
+                  <span class="text-xs font-semibold tracking-wide text-white sm:text-sm">
+                    Live Facebook Page: News As It Is
+                  </span>
+                </div>
+                <span class="font-mono text-xs text-indigo-300">facebook.com/newsasitis.co</span>
+              </div>
+
+              <div class="grid grid-cols-1 items-stretch gap-8 p-6 sm:p-8 lg:grid-cols-12">
+                <div class="flex flex-col justify-between lg:col-span-6">
+                  <div>
+                    <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="12" fill="#1877F2" />
+                        <path d="M15.12 15.46l.53-3.46h-3.32V9.75c0-.95.46-1.87 1.95-1.87h1.51V4.94s-1.37-.23-2.68-.23c-2.74 0-4.53 1.66-4.53 4.66v2.63H5.53v3.46h3.05V23.8a12.1 12.1 0 003.75 0v-8.34h2.79z" fill="#FFFFFF" />
+                      </svg>
+                      <span>Live Publication: News As It Is (Facebook)</span>
+                    </div>
+
+                    <div class="mt-3 border-y border-slate-200 py-3 font-mono text-xs text-indigo-800">
+                      <span class="font-semibold text-slate-600">Tech Stack: </span>
+                      n8n · Groq LLM · Pollinations.ai · Meta Graph API · Prompt Engineering
+                    </div>
+
+                    <ul class="mt-5 space-y-4">
+                      <li class="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+                        <span class="mt-0.5 font-mono text-xs font-semibold text-indigo-700 tabular-nums">01</span>
+                        <span>
+                          Engineered a zero-touch automation workflow in n8n that fetches real-time updates,
+                          generates concise 50–60 word Hindi summaries via Groq LLM, and publishes directly to
+                          Facebook via Meta Graph API.
+                        </span>
+                      </li>
+                      <li class="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+                        <span class="mt-0.5 font-mono text-xs font-semibold text-indigo-700 tabular-nums">02</span>
+                        <span>
+                          Integrated Pollinations.ai via HTTP nodes to generate custom, copyright-free visuals
+                          automatically—eliminating watermark risks and design bottlenecks.
+                        </span>
+                      </li>
+                      <li class="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
+                        <span class="mt-0.5 font-mono text-xs font-semibold text-indigo-700 tabular-nums">03</span>
+                        <span>
+                          Cut manual content operations time by ~90% while maintaining consistent daily audience growth.
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Highlighted Facebook CTA Strip -->
+                  <div class="no-print mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="12" fill="#1877F2" />
+                        <path d="M15.12 15.46l.53-3.46h-3.32V9.75c0-.95.46-1.87 1.95-1.87h1.51V4.94s-1.37-.23-2.68-.23c-2.74 0-4.53 1.66-4.53 4.66v2.63H5.53v3.46h3.05V23.8a12.1 12.1 0 003.75 0v-8.34h2.79z" fill="#FFFFFF" />
+                      </svg>
+                      <div class="min-w-0">
+                        <p class="text-xs font-semibold text-slate-950">Official Facebook Page</p>
+                        <p class="truncate font-mono text-[11px] text-slate-600">facebook.com/newsasitis.co</p>
+                      </div>
+                    </div>
+                    <a
+                      href="https://www.facebook.com/newsasitis.co"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onclick="logVisitorEvent('project_live_click', 'Opened News As It Is Facebook Page')"
+                      class="inline-flex items-center gap-2 rounded-lg bg-[#1877F2] px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-[#1877F2]/30 ring-1 ring-[#1877F2] transition-all hover:bg-[#145DBF] hover:-translate-y-0.5 whitespace-nowrap shrink-0"
+                    >
+                      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="12" fill="#FFFFFF" />
+                        <path d="M15.12 15.46l.53-3.46h-3.32V9.75c0-.95.46-1.87 1.95-1.87h1.51V4.94s-1.37-.23-2.68-.23c-2.74 0-4.53 1.66-4.53 4.66v2.63H5.53v3.46h3.05V23.8a12.1 12.1 0 003.75 0v-8.34h2.79z" fill="#1877F2" />
+                      </svg>
+                      <span>View Live Facebook Page</span>
+                      <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Right Interactive n8n Pipeline Simulator -->
+                <div class="lg:col-span-6">
+                  <div class="flex h-full flex-col justify-between rounded-2xl border border-slate-800 bg-slate-950 p-5 sm:p-6 text-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
+                      <span class="font-mono text-xs font-medium text-white">n8n Autonomous Pipeline</span>
+                      <button
+                        type="button"
+                        onclick="switchView('dashboard', 'projects')"
+                        class="no-print rounded-md bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-indigo-500 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Manage / Upload Work
+                      </button>
+                    </div>
+
+                    <div class="my-4 space-y-4">
+                      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2" id="pipeline-nodes"></div>
+                      <div class="rounded-xl border border-slate-800 bg-slate-900/90 p-4">
+                        <div class="flex items-center justify-between gap-2">
+                          <div id="pipeline-sample-header" class="flex items-center gap-2 min-w-0"></div>
+                          <button
+                            type="button"
+                            onclick="nextPipelineNode()"
+                            class="no-print inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors whitespace-nowrap shrink-0"
+                          >
+                            Next Node
+                          </button>
+                        </div>
+                        <p id="pipeline-sample-body" class="mt-2 text-xs leading-relaxed text-slate-200"></p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t border-slate-800 pt-3 font-mono text-[11px] text-slate-400 tabular-nums">
+                      <span>Manual Ops Saved: ~90%</span>
+                      <span class="inline-flex items-center gap-1.5 text-slate-300">
+                        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <circle cx="12" cy="12" r="12" fill="#1877F2" />
+                          <path d="M15.12 15.46l.53-3.46h-3.32V9.75c0-.95.46-1.87 1.95-1.87h1.51V4.94s-1.37-.23-2.68-.23c-2.74 0-4.53 1.66-4.53 4.66v2.63H5.53v3.46h3.05V23.8a12.1 12.1 0 003.75 0v-8.34h2.79z" fill="#FFFFFF" />
+                        </svg>
+                        Auto-Published to Facebook Page
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Extra Custom Projects Grid (LocalStorage editable) -->
+            <div id="extra-projects-grid" class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 hidden"></div>
+
+            <!-- Expandable Portfolio Action Bar -->
+            <div class="no-print mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-indigo-200 bg-white px-5 py-3.5">
+              <p class="text-xs font-medium text-slate-700">
+                Portfolio showcase is editable in your browser — add more growth campaigns, n8n workflows, or screenshots anytime.
+              </p>
+              <button
+                type="button"
+                onclick="switchView('dashboard', 'projects')"
+                class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 transition-all hover:bg-indigo-700 whitespace-nowrap shrink-0"
+              >
+                + Add / Manage Projects
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PROFESSIONAL EXPERIENCE -->
+        <section id="experience" data-track-section="Experience" class="border-b border-slate-200 py-14">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold tracking-wide text-indigo-700">03. Leadership &amp; Execution</p>
+              <h2 class="font-display mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+                Professional Experience
+              </h2>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/70 p-1" id="exp-filters">
+              <button type="button" onclick="filterExperience('All', this)" class="exp-tab rounded-md bg-white px-3 py-1.5 text-xs font-medium text-slate-950 shadow-sm whitespace-nowrap shrink-0">All Roles</button>
+              <button type="button" onclick="filterExperience('Product & Growth', this)" class="exp-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-950 whitespace-nowrap shrink-0">Product &amp; Growth</button>
+              <button type="button" onclick="filterExperience('AI & Upskilling', this)" class="exp-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-950 whitespace-nowrap shrink-0">AI &amp; Upskilling</button>
+              <button type="button" onclick="filterExperience('SEO & Content', this)" class="exp-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-950 whitespace-nowrap shrink-0">SEO &amp; Content</button>
+            </div>
+          </div>
+
+          <div class="mt-8 space-y-6" id="experience-list">
+            <!-- Inshorts -->
+            <article data-exp-cat="Product & Growth" class="exp-card rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                  <p class="font-mono text-xs text-slate-500 tabular-nums">April 2022 – August 2025 | 3 Yrs 4 Mos</p>
+                  <h3 class="font-display mt-1.5 text-xl font-bold text-slate-950">
+                    Operations &amp; Community Growth Specialist
+                  </h3>
+                  <p class="mt-1 text-sm font-semibold text-indigo-700">Inshorts (Public App)</p>
+                </div>
+                <div class="lg:col-span-8">
+                  <ul class="space-y-3 text-sm leading-relaxed text-slate-700">
+                    <li>
+                      <span class="font-semibold text-slate-950">Revenue &amp; Monetization: </span>
+                      Boosted ad revenue by 60% for the Jharkhand state app by optimizing ad placements around high-engagement events.
+                    </li>
+                    <li>
+                      <span class="font-semibold text-slate-950">Scale &amp; Independent Ownership: </span>
+                      Co-managed end-to-end app operations for Jharkhand (independently leading 12 districts) and previously oversaw content &amp; creator operations across 5 states (HP, Uttarakhand, Haryana, Rajasthan, UP).
+                    </li>
+                    <li>
+                      <span class="font-semibold text-slate-950">Creator Onboarding &amp; Compliance: </span>
+                      Trained, mentored, and monitored distributed creator networks to ensure platform guideline compliance, accuracy, and high retention.
+                    </li>
+                  </ul>
+
+                  <!-- Interactive Regional Operations Switcher -->
+                  <div class="no-print mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                      <span class="text-xs font-semibold text-slate-900">Interactive Scale Playbook</span>
+                      <div class="flex items-center gap-1 rounded-lg bg-slate-200/70 p-0.5">
+                        <button type="button" id="pod-btn-jharkhand" onclick="selectOpsPod('jharkhand')" class="rounded-md bg-white px-2.5 py-1 text-[11px] font-medium text-slate-950 shadow-sm whitespace-nowrap shrink-0">
+                          Jharkhand State App
+                        </button>
+                        <button type="button" id="pod-btn-five-states" onclick="selectOpsPod('five-states')" class="rounded-md px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:text-slate-950 whitespace-nowrap shrink-0">
+                          5-State North India Desk
+                        </button>
+                      </div>
+                    </div>
+                    <p id="pod-scope" class="mt-3 font-mono text-xs font-medium text-indigo-700"></p>
+                    <ul id="pod-details" class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-slate-600"></ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Sabbatical -->
+            <article data-exp-cat="AI & Upskilling" class="exp-card rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                  <p class="font-mono text-xs text-slate-500 tabular-nums">September 2025 – Present</p>
+                  <h3 class="font-display mt-1.5 text-xl font-bold text-slate-950">
+                    Career Sabbatical — Full-Time Upskilling &amp; AI Building
+                  </h3>
+                  <p class="mt-1 text-sm font-semibold text-indigo-700">University of Delhi &amp; Independent AI Labs</p>
+                </div>
+                <div class="lg:col-span-8">
+                  <ul class="space-y-3 text-sm leading-relaxed text-slate-700">
+                    <li>
+                      <span class="font-semibold text-slate-950">MBA &amp; Analytics Depth: </span>
+                      Pursuing MBA in Marketing &amp; Analytics (4th Semester) and German Language Certification (Hansraj College, DU) while building practical AI/n8n marketing automation workflows.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- Early Experience -->
+            <article data-exp-cat="SEO & Content" class="exp-card rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div class="lg:col-span-4">
+                  <p class="font-mono text-xs text-slate-500 tabular-nums">2018 – 2022 | Compact Summary</p>
+                  <h3 class="font-display mt-1.5 text-xl font-bold text-slate-950">
+                    Early Digital Marketing &amp; Content Experience
+                  </h3>
+                  <p class="mt-1 text-sm font-semibold text-indigo-700">TDS, Sportzwiki, Suryasamachar &amp; TV100</p>
+                </div>
+                <div class="lg:col-span-8">
+                  <ul class="space-y-3 text-sm leading-relaxed text-slate-700">
+                    <li>
+                      <span class="font-semibold text-slate-950">Content &amp; SEO Strategist — TDS (Digital Marketing Agency): </span>
+                      Delivered SEO-driven content and keyword strategy (Ahrefs, SEMrush) for US &amp; UK clients.
+                    </li>
+                    <li>
+                      <span class="font-semibold text-slate-950">Social Media &amp; Video Lead — Sportzwiki, Suryasamachar &amp; TV100: </span>
+                      Managed multi-platform social campaigns (YouTube, Facebook, Twitter), video editing (Premiere Pro, FCP), and digital audience growth.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. SKILLS MATRIX -->
+        <section id="skills" data-track-section="Skills" class="border-b border-slate-200 py-14">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-xs font-semibold tracking-wide text-indigo-700">04. Capabilities &amp; Stack</p>
+              <h2 class="font-display mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+                Skills &amp; Tools Matrix
+              </h2>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/70 p-1">
+              <button type="button" onclick="applyRoleLens('All', this)" class="lens-tab rounded-md bg-white px-3 py-1.5 text-xs font-medium text-slate-950 shadow-sm whitespace-nowrap shrink-0">All Skills</button>
+              <button type="button" onclick="applyRoleLens('Product Ops', this)" class="lens-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-950 whitespace-nowrap shrink-0">Product Ops Lens</button>
+              <button type="button" onclick="applyRoleLens('Growth', this)" class="lens-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-950 whitespace-nowrap shrink-0">Growth Lens</button>
+              <button type="button" onclick="applyRoleLens('AI Automation', this)" class="lens-tab rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-950 whitespace-nowrap shrink-0">AI Automation Lens</button>
+            </div>
+          </div>
+
+          <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div data-skill-title="AI & Workflow Automation" class="skill-card rounded-2xl border border-indigo-300 bg-white p-5 transition-all">
+              <h3 class="text-sm font-semibold text-slate-950">AI &amp; Workflow Automation</h3>
+              <ul class="mt-3.5 space-y-2 border-t border-slate-100 pt-3.5 text-xs leading-relaxed text-slate-700">
+                <li>n8n</li>
+                <li>LLM Prompting (Groq, Gemini)</li>
+                <li>API Webhooks (Meta Graph API)</li>
+                <li>AI Image Generation</li>
+              </ul>
+            </div>
+            <div data-skill-title="Growth & Operations" class="skill-card rounded-2xl border border-indigo-300 bg-white p-5 transition-all">
+              <h3 class="text-sm font-semibold text-slate-950">Growth &amp; Operations</h3>
+              <ul class="mt-3.5 space-y-2 border-t border-slate-100 pt-3.5 text-xs leading-relaxed text-slate-700">
+                <li>App Monetization</li>
+                <li>Creator/Community Ops</li>
+                <li>Compliance &amp; QA</li>
+                <li>User Retention</li>
+                <li>Market Expansion</li>
+              </ul>
+            </div>
+            <div data-skill-title="Marketing, SEO & Media" class="skill-card rounded-2xl border border-indigo-300 bg-white p-5 transition-all">
+              <h3 class="text-sm font-semibold text-slate-950">Marketing, SEO &amp; Media</h3>
+              <ul class="mt-3.5 space-y-2 border-t border-slate-100 pt-3.5 text-xs leading-relaxed text-slate-700">
+                <li>Ahrefs, SEMrush</li>
+                <li>Social Media Strategy</li>
+                <li>Video Editing (Premiere Pro, Final Cut Pro)</li>
+                <li>Canva</li>
+              </ul>
+            </div>
+            <div data-skill-title="Languages" class="skill-card rounded-2xl border border-indigo-300 bg-white p-5 transition-all">
+              <h3 class="text-sm font-semibold text-slate-950">Languages</h3>
+              <ul class="mt-3.5 space-y-2 border-t border-slate-100 pt-3.5 text-xs leading-relaxed text-slate-700">
+                <li>English (Fluent)</li>
+                <li>Hindi (Native)</li>
+                <li>German (Certification in Progress — Hansraj College, DU)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. EDUCATION (CLEAN & YEAR-FREE) -->
+        <section id="education" data-track-section="Education" class="border-b border-slate-200 py-14">
+          <p class="text-xs font-semibold tracking-wide text-indigo-700">05. Academic Credentials</p>
+          <h2 class="font-display mt-1 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+            Education
+          </h2>
+          <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="text-sm font-semibold text-slate-950">MBA in Marketing &amp; Analytics (Pursuing, 4th Semester)</h3>
+              <p class="mt-1 text-xs text-slate-600">University of Delhi</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="text-sm font-semibold text-slate-950">German Language Certification (Pursuing)</h3>
+              <p class="mt-1 text-xs text-slate-600">Hansraj College, University of Delhi</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="text-sm font-semibold text-slate-950">B.A. in Journalism &amp; Mass Communication</h3>
+              <p class="mt-1 text-xs text-slate-600">Himalayan University, Itanagar</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="text-sm font-semibold text-slate-950">Senior Secondary (XII) &amp; Secondary (X)</h3>
+              <p class="mt-1 text-xs text-slate-600">CBSE (English Medium)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. DIRECT RECRUITER DESK -->
+        <section id="contact" class="no-print pt-14">
+          <div class="grid grid-cols-1 gap-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:grid-cols-12">
+            <div class="flex flex-col justify-between lg:col-span-5">
+              <div>
+                <p class="text-xs font-semibold tracking-wide text-indigo-700">Direct Recruiter Desk</p>
+                <h2 class="font-display mt-1 text-2xl font-bold tracking-tight text-slate-950">
+                  Connect About a Role
+                </h2>
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                  Hiring for Product Operations, Growth Marketing, or AI Workflow Automation? Log your inquiry
+                  below or connect directly on LinkedIn and email.
+                </p>
+              </div>
+
+              <div class="mt-6 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-600">
+                <p><span class="font-medium text-slate-900">Base: </span>Noida / Delhi NCR (Open to Relocation &amp; Remote)</p>
+                <p><span class="font-medium text-slate-900">Email: </span>nil.avipriya717@gmail.com</p>
+                <p class="font-mono tabular-nums"><span class="font-sans font-medium text-slate-900">Phone: </span>+91 9560812732</p>
+                <div class="pt-3 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onclick="downloadPlainCvPdf('Recruiter Desk')"
+                    class="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2 text-xs font-semibold text-indigo-800 transition-colors hover:bg-indigo-600 hover:text-white hover:border-indigo-600 whitespace-nowrap shrink-0"
+                  >
+                    Download Plain CV (PDF)
+                  </button>
+                  <a
+                    href="https://www.linkedin.com/in/avinashh-kumar-53ba63163/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="logVisitorEvent('linkedin_click', 'Opened LinkedIn from Recruiter Desk')"
+                    class="inline-flex items-center gap-2 rounded-lg bg-[#0A66C2] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#004182] whitespace-nowrap shrink-0"
+                  >
+                    LinkedIn Profile
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div id="checkin-success" class="hidden flex h-full flex-col justify-center rounded-xl border border-slate-200 bg-slate-50 p-6">
+                <p class="text-lg font-semibold text-slate-950">Check-in recorded — thank you.</p>
+                <p class="mt-1.5 text-sm text-slate-600">
+                  Saved in local analytics. You can also send this inquiry directly via email client if needed.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onclick="resetCheckinForm()"
+                    class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-800 hover:border-slate-900"
+                  >
+                    Send Another Note
+                  </button>
+                  <button
+                    type="button"
+                    onclick="switchView('dashboard')"
+                    class="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-md hover:bg-indigo-700"
+                  >
+                    Open Visitor Dashboard
+                  </button>
+                </div>
+              </div>
+
+              <form id="checkin-form" onsubmit="handleCheckinSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="rec-name" class="block text-xs font-medium text-slate-700">Your Name *</label>
+                    <input id="rec-name" type="text" required placeholder="e.g. Rohan Verma" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:bg-white focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="rec-org" class="block text-xs font-medium text-slate-700">Company *</label>
+                    <input id="rec-org" type="text" required placeholder="e.g. Razorpay / Swiggy / Zepto" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:bg-white focus:outline-none" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="rec-role" class="block text-xs font-medium text-slate-700">Role Hiring For</label>
+                    <input id="rec-role" type="text" placeholder="e.g. Product Operations Lead" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:bg-white focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="rec-email" class="block text-xs font-medium text-slate-700">Work Email or LinkedIn</label>
+                    <input id="rec-email" type="text" placeholder="rohan@company.com" class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:bg-white focus:outline-none" />
+                  </div>
+                </div>
+                <div>
+                  <label for="rec-msg" class="block text-xs font-medium text-slate-700">Message</label>
+                  <textarea id="rec-msg" rows="3" placeholder="Share interview availability or job link..." class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:bg-white focus:outline-none"></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-2.5 text-xs font-semibold text-white shadow-md shadow-indigo-600/25 ring-1 ring-indigo-500 transition-all hover:bg-indigo-700 hover:shadow-lg whitespace-nowrap shrink-0"
+                >
+                  Send &amp; Log Visit
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- DASHBOARD VIEW (LOCAL BROWSER TELEMETRY + PROJECT MANAGER + LINK BUILDER) -->
+    <section id="dashboard-view" class="hidden mx-auto max-w-[1280px] px-5 pb-20 pt-8 sm:px-8">
+      <div class="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <button
+            type="button"
+            onclick="switchView('cv')"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-xs hover:border-indigo-700 hover:text-indigo-700 transition-colors"
+          >
+            Back to Live CV
+          </button>
+          <h1 class="font-display mt-2 text-3xl font-semibold tracking-tight text-slate-950">
+            Profile Visitor Intelligence &amp; Portfolio Manager
+          </h1>
+          <p class="mt-1 text-sm text-slate-600">
+            Standalone browser-based analytics, project editor, and tracked recruiter link builder for GitHub Pages.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="renderDashboard()"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 whitespace-nowrap shrink-0"
+          >
+            Refresh
+          </button>
+          <button
+            type="button"
+            onclick="clearLocalAnalytics()"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 hover:border-indigo-600 hover:text-indigo-700 whitespace-nowrap shrink-0"
+          >
+            Reset Local Logs
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Tabs -->
+      <div class="mt-6 flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/70 p-1 w-fit">
+        <button type="button" onclick="setDashTab('visitors', this)" class="dash-tab rounded-md bg-white px-3.5 py-1.5 text-xs font-medium text-slate-950 shadow-sm">Who Is Visiting</button>
+        <button type="button" onclick="setDashTab('projects', this)" class="dash-tab rounded-md px-3.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-950">Manage Projects</button>
+        <button type="button" onclick="setDashTab('links', this)" class="dash-tab rounded-md px-3.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-950">Recruiter Link Builder</button>
+        <button type="button" onclick="setDashTab('ghpages', this)" class="dash-tab rounded-md px-3.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-950">GitHub Pages Setup</button>
+      </div>
+
+      <!-- Dash Tab 1: Visitors -->
+      <div id="dash-panel-visitors" class="dash-panel mt-6 space-y-6">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" id="dash-kpi-grid"></div>
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-7 rounded-xl border border-slate-200 bg-white p-6">
+            <h2 class="text-lg font-semibold text-slate-950">Recent Sessions (This Browser)</h2>
+            <div id="dash-sessions-list" class="mt-4 divide-y divide-slate-100"></div>
+          </div>
+          <div class="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-6">
+            <h2 class="text-lg font-semibold text-slate-950">Section Dwell &amp; Recruiter Notes</h2>
+            <div id="dash-dwell-list" class="mt-4 space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dash Tab 2: Manage Projects -->
+      <div id="dash-panel-projects" class="dash-panel hidden mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-6 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+          <h2 class="text-xl font-semibold text-slate-950">Add Additional Project to CV</h2>
+          <p class="mt-1 text-xs text-slate-500">
+            Saved in browser storage. Facebook URLs automatically display the Facebook logo and button.
+          </p>
+          <form onsubmit="saveCustomProject(event)" class="mt-5 space-y-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-700">Project Title *</label>
+                <input id="proj-title" type="text" required placeholder="e.g. News As It Is Campaign" class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700">Category</label>
+                <input id="proj-category" type="text" value="Digital News & Social" class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs font-medium text-slate-700">Live URL (Optional)</label>
+                <input id="proj-url" type="url" placeholder="https://www.facebook.com/..." class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-700">Button Label</label>
+                <input id="proj-btn-label" type="text" value="View Live Project" class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700">Description</label>
+              <textarea id="proj-desc" rows="3" placeholder="Impact, workflow, metrics..." class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-700">Upload Screenshot (Optional)</label>
+              <input id="proj-file" type="file" accept="image/*" onchange="handleProjectImageSelect(event)" class="mt-1 block text-xs text-slate-600" />
+            </div>
+            <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-md hover:bg-indigo-700">
+              Add Project to CV
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-6 rounded-xl border border-slate-200 bg-white p-6">
+          <h2 class="text-xl font-semibold text-slate-950">Added Projects</h2>
+          <div id="dash-custom-projects-list" class="mt-4 divide-y divide-slate-100"></div>
+        </div>
+      </div>
+
+      <!-- Dash Tab 3: Link Builder -->
+      <div id="dash-panel-links" class="dash-panel hidden mt-6 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 max-w-2xl">
+        <h2 class="text-xl font-semibold text-slate-950">Tagged Recruiter Link Builder</h2>
+        <p class="mt-1 text-xs text-slate-600">
+          Tag links before sharing on LinkedIn, Naukri, or email so visits show up with source context.
+        </p>
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700">Company / Label</label>
+            <input id="lb-company" type="text" value="Inshorts" oninput="updateLinkBuilder()" class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700">Source</label>
+            <input id="lb-source" type="text" value="linkedin" oninput="updateLinkBuilder()" class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700">Target Role</label>
+            <input id="lb-role" type="text" value="Product Operations Lead" oninput="updateLinkBuilder()" class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <p id="lb-output" class="break-all font-mono text-xs text-slate-900"></p>
+          <button type="button" onclick="copyBuiltLink()" class="mt-3 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700">
+            Copy Tracked URL
+          </button>
+        </div>
+      </div>
+
+      <!-- Dash Tab 4: GitHub Pages Setup -->
+      <div id="dash-panel-ghpages" class="dash-panel hidden mt-6 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 max-w-3xl">
+        <h2 class="text-xl font-semibold text-slate-950">Deploy This Single File on GitHub Pages</h2>
+        <ol class="mt-4 list-decimal pl-5 space-y-2.5 text-sm leading-relaxed text-slate-700">
+          <li>Create a public GitHub repository (for example, <code class="font-mono text-xs">avinash-cv</code> or <code class="font-mono text-xs">username.github.io</code>).</li>
+          <li>Upload this single <code class="font-mono text-xs">index.html</code> file directly to the root of your repository.</li>
+          <li>Open <strong>Settings → Pages</strong> in your repository, set Source to <strong>Deploy from a branch</strong> (<code class="font-mono text-xs">main / root</code>), and save.</li>
+          <li>Optional: To aggregate cross-visitor analytics across all recruiters globally on a static site, add a free GoatCounter or Google Analytics 4 snippet in the <code class="font-mono text-xs">&lt;head&gt;</code> tag and point the Contact form action to a free Formspree endpoint.</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="no-print border-t border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-4 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-8">
+        <p>Avinash Kumar · Product Operations, Growth &amp; AI Automation · Noida / Delhi NCR</p>
+        <div class="flex items-center gap-5">
+          <button type="button" onclick="switchView('cv')" class="hover:text-slate-950 transition-colors">Executive CV</button>
+          <button type="button" onclick="downloadPlainCvPdf('Footer Link')" class="hover:text-slate-950 transition-colors">Plain CV (PDF)</button>
+          <button type="button" onclick="switchView('dashboard')" class="hover:text-slate-950 transition-colors">Visitor Dashboard</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- HR PLAIN CV PDF POPUP -->
+    <div
+      id="hr-plain-cv-modal"
+      class="no-print hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+      onclick="dismissPlainCvPopup()"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="hr-plain-cv-title"
+        onclick="event.stopPropagation()"
+        class="w-full max-w-md overflow-hidden rounded-2xl border border-indigo-500/40 bg-white shadow-2xl"
+      >
+        <div class="flex items-center justify-between gap-3 bg-[#0B1120] px-6 py-4 text-white">
+          <span class="text-xs font-semibold tracking-wide text-indigo-200">For HR &amp; Hiring Managers</span>
+          <button type="button" aria-label="Close popup" onclick="dismissPlainCvPopup()" class="rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-white">
+            ✕
+          </button>
+        </div>
+        <div class="p-6">
+          <h2 id="hr-plain-cv-title" class="font-display text-xl font-bold tracking-tight text-slate-950">
+            Do you want my plain CV in PDF file?
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+            Download a clean, ATS-friendly plain PDF copy of Avinash Kumar’s CV with verified impact metrics and live project links—ready for your hiring portal.
+          </p>
+          <div class="mt-6 flex flex-col gap-2.5">
+            <button
+              type="button"
+              onclick="downloadPlainCvPdf('HR Popup'); dismissPlainCvPopup();"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/30 ring-1 ring-indigo-500 transition-all hover:bg-indigo-700"
+            >
+              Download Plain CV (PDF)
+            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onclick="dismissPlainCvPopup(); handlePrintCV();"
+                class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-800 hover:border-indigo-600 hover:text-indigo-700"
+              >
+                Print Visual CV
+              </button>
+              <button
+                type="button"
+                onclick="dismissPlainCvPopup()"
+                class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:border-slate-900 hover:text-slate-950"
+              >
+                View Interactive CV
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const STORAGE_SESSIONS = 'avinash_gh_sessions_v1';
+        const STORAGE_PROJECTS = 'avinash_gh_custom_projects_v1';
+        const SESSION_ID = 'ses_' + Math.random().toString(36).slice(2, 10);
+        let activePipelineIdx = 0;
+        let pendingProjectImgData = '';
+
+        const PIPELINE_STEPS = [
+          {
+            id: 'fetch',
+            step: '01',
+            node: 'Schedule & RSS Trigger',
+            tool: 'n8n HTTP / Feed Node',
+            sampleTitle: 'Input Payload',
+            sampleBody:
+              'Topic detected: Digital public infrastructure & regional scheme rollout update · Source verified · Deduplication check passed.',
+          },
+          {
+            id: 'groq',
+            step: '02',
+            node: 'Groq LLM Summarizer',
+            tool: 'Prompt Engineering · 50–60 Words',
+            sampleTitle: 'Generated Hindi Brief (54 words)',
+            sampleBody:
+              'सरकारी डिजिटल सेवाओं के नए अपडेट के तहत नागरिक अब प्रमुख प्रमाणपत्र और योजना संबंधी जानकारी एक ही पोर्टल से प्राप्त कर सकेंगे। इस पहल से ग्रामीण और शहरी क्षेत्रों में प्रक्रिया तेज होगी और पारदर्शिता बढ़ेगी।',
+          },
+          {
+            id: 'visual',
+            step: '03',
+            node: 'Pollinations.ai HTTP Node',
+            tool: 'Automated Visual Generation',
+            sampleTitle: 'Visual Output Spec',
+            sampleBody:
+              '1200×630 clean editorial illustration generated dynamically · Zero stock watermarks · Brand-safe color contrast verified.',
+          },
+          {
+            id: 'publish',
+            step: '04',
+            node: 'Meta Graph API Publisher',
+            tool: 'Facebook Page Webhook',
+            sampleTitle: 'Live Distribution Result',
+            sampleBody:
+              'Published automatically to News As It Is (facebook.com/newsasitis.co) · ~90% manual production time saved per post.',
+          },
+        ];
+
+        const OPS_PODS = {
+          jharkhand: {
+            scope: '12 Districts Solo Ownership · +60% Ad Revenue',
+            details: [
+              'Co-managed end-to-end daily app operations across rotating shifts with independent command of 12 districts.',
+              'Aligned ad inventory and high-intent sponsor placements around regional festivals and major news events (+60% revenue growth).',
+              'Tracked district reporter KPIs, turnaround SLAs, and editorial accuracy daily.',
+            ],
+          },
+          'five-states': {
+            scope: 'HP · Uttarakhand · Haryana · Rajasthan · UP',
+            details: [
+              'Managed multi-state content velocity, creator onboarding, and real-time editorial compliance across five diverse markets.',
+              'Mentored distributed field creators over WhatsApp, calls, and desk chat to maintain strict platform quality guidelines.',
+              'Audited regional news trends to close coverage gaps and boost daily reader retention.',
+            ],
+          },
+        };
+
+        const FIT_RESPONSES = {
+          'product-ops':
+            'Product Operations Fit:\n• Multi-Region Ownership: Co-managed Jharkhand state app operations solo across 12 districts and previously led content/creator ops across 5 North Indian states at Inshorts.\n• Creator Network Governance: Onboarded, trained, and audited distributed creators for strict platform compliance and retention.\n• Analytics Foundation: Pursuing MBA in Marketing & Analytics (4th Sem, University of Delhi).',
+          'growth-marketing':
+            'Growth Marketing & Monetization Fit:\n• +60% Ad Revenue Impact: Scaled Jharkhand state-app ad revenue through strategic event-led ad placements at Inshorts.\n• Full-Funnel Acquisition & SEO: Built SEO keyword strategies (Ahrefs, SEMrush) for US & UK agency clients at TDS.\n• Multi-Platform Distribution: Hands-on growth across Facebook, YouTube, and Twitter.',
+          'ai-automation':
+            'AI Marketing & Workflow Automation Fit:\n• Zero-Touch n8n Pipeline: Engineered an end-to-end automation workflow pairing Groq LLM (50–60 word Hindi summaries), Pollinations.ai HTTP nodes (copyright-free art), and Meta Graph API.\n• ~90% Ops Time Saved: Eliminated manual content bottlenecks on the live News As It Is Facebook Page.',
+        };
+
+        const FB_SVG_BRAND =
+          '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M15.12 15.46l.53-3.46h-3.32V9.75c0-.95.46-1.87 1.95-1.87h1.51V4.94s-1.37-.23-2.68-.23c-2.74 0-4.53 1.66-4.53 4.66v2.63H5.53v3.46h3.05V23.8a12.1 12.1 0 003.75 0v-8.34h2.79z" fill="#FFFFFF"/></svg>';
+        const FB_SVG_ON_BLUE =
+          '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FFFFFF"/><path d="M15.12 15.46l.53-3.46h-3.32V9.75c0-.95.46-1.87 1.95-1.87h1.51V4.94s-1.37-.23-2.68-.23c-2.74 0-4.53 1.66-4.53 4.66v2.63H5.53v3.46h3.05V23.8a12.1 12.1 0 003.75 0v-8.34h2.79z" fill="#1877F2"/></svg>';
+
+        function isFacebookUrl(url) {
+          return /(?:^|\/\/|\.)(facebook\.com|fb\.com|fb\.me)(?:\/|$)/i.test(String(url || '').trim());
+        }
+
+        function escapeHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        // Local Session Tracking
+        function getSessions() {
+          try {
+            return JSON.parse(localStorage.getItem(STORAGE_SESSIONS) || '[]');
+          } catch {
+            return [];
+          }
+        }
+
+        function saveSessions(list) {
+          try {
+            localStorage.setItem(STORAGE_SESSIONS, JSON.stringify(list.slice(0, 50)));
+          } catch {}
+        }
+
+        function initVisit() {
+          const params = new URLSearchParams(window.location.search);
+          const ua = navigator.userAgent || '';
+          const browser = ua.includes('Edg')
+            ? 'Edge'
+            : ua.includes('Chrome')
+              ? 'Chrome'
+              : ua.includes('Safari')
+                ? 'Safari'
+                : ua.includes('Firefox')
+                  ? 'Firefox'
+                  : 'Browser';
+          const device = /Mobi|Android|iPhone/i.test(ua) ? 'Mobile' : 'Desktop';
+
+          const sessions = getSessions();
+          sessions.unshift({
+            sessionId: SESSION_ID,
+            startedAt: new Date().toISOString(),
+            companyTag: params.get('company') || params.get('org') || '',
+            utmSource: params.get('utm_source') || params.get('source') || 'Direct',
+            roleTag: params.get('role') || '',
+            device: device,
+            browser: browser,
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+            maxScroll: 0,
+            dwell: { Hero: 0, Impact: 0, 'AI Project': 0, Experience: 0, Skills: 0, Education: 0 },
+            events: [],
+            checkin: null,
+          });
+          saveSessions(sessions);
+        }
+
+        window.logVisitorEvent = function (type, label) {
+          const sessions = getSessions();
+          const cur = sessions.find((s) => s.sessionId === SESSION_ID);
+          if (cur) {
+            cur.events.push({ type, label, timestamp: new Date().toISOString() });
+            saveSessions(sessions);
+          }
+        };
+
+        // Section Dwell & Scroll Tracking
+        const visibleSections = new Set();
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const name = entry.target.getAttribute('data-track-section');
+              if (!name) return;
+              if (entry.isIntersecting) visibleSections.add(name);
+              else visibleSections.delete(name);
+            });
+          },
+          { threshold: 0.25 }
+        );
+        document.querySelectorAll('[data-track-section]').forEach((el) => observer.observe(el));
+
+        setInterval(() => {
+          if (document.visibilityState !== 'visible') return;
+          const doc = document.documentElement;
+          const scrollH = doc.scrollHeight - window.innerHeight;
+          const pct = scrollH <= 0 ? 100 : Math.min(100, Math.round((window.scrollY / scrollH) * 100));
+          const sessions = getSessions();
+          const cur = sessions.find((s) => s.sessionId === SESSION_ID);
+          if (cur) {
+            if (pct > cur.maxScroll) cur.maxScroll = pct;
+            visibleSections.forEach((sec) => {
+              cur.dwell[sec] = (cur.dwell[sec] || 0) + 1;
+            });
+            saveSessions(sessions);
+          }
+        }, 1000);
+
+        // Navigation & Views
+        window.switchView = function (viewName, tabName) {
+          const cvEl = document.getElementById('cv-view');
+          const dashEl = document.getElementById('dashboard-view');
+          const navBtn = document.getElementById('nav-dashboard-btn');
+          if (viewName === 'dashboard') {
+            cvEl.classList.add('hidden');
+            dashEl.classList.remove('hidden');
+            navBtn.classList.add('text-indigo-700', 'font-semibold');
+            if (tabName) {
+              const btn = document.querySelector(`.dash-tab[onclick*="'${tabName}'"]`);
+              if (btn) window.setDashTab(tabName, btn);
+            }
+            renderDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            dashEl.classList.add('hidden');
+            cvEl.classList.remove('hidden');
+            navBtn.classList.remove('text-indigo-700', 'font-semibold');
+          }
+        };
+
+        window.navigateToSection = function (id) {
+          window.switchView('cv');
+          setTimeout(() => {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+          }, 50);
+        };
+
+        window.handlePrintCV = function () {
+          window.logVisitorEvent('cv_download', 'Clicked Save as PDF');
+          window.switchView('cv');
+          setTimeout(() => window.print(), 120);
+        };
+
+        window.copyEmail = function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText('nil.avipriya717@gmail.com').catch(() => {});
+          }
+          window.logVisitorEvent('email_click', 'Copied email address');
+          const badge = document.getElementById('copy-email-badge');
+          badge.classList.remove('hidden');
+          setTimeout(() => badge.classList.add('hidden'), 2000);
+        };
+
+        // Pipeline Simulator
+        function renderPipeline() {
+          const nodesEl = document.getElementById('pipeline-nodes');
+          nodesEl.innerHTML = PIPELINE_STEPS.map((item, idx) => {
+            const active = idx === activePipelineIdx;
+            const fbIcon = item.id === 'publish' ? FB_SVG_BRAND : '';
+            return `
+              <button type="button" onclick="selectPipelineNode(${idx})"
+                class="flex items-start gap-2.5 rounded-xl border p-3 text-left transition-all ${
+                  active
+                    ? 'border-indigo-400 bg-indigo-950/75 text-white shadow-sm'
+                    : 'border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600'
+                }">
+                <span class="font-mono text-[11px] font-semibold tabular-nums pt-0.5 ${active ? 'text-indigo-300' : 'text-slate-500'}">${item.step}</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">${fbIcon}<p class="text-xs font-semibold truncate">${item.node}</p></div>
+                  <p class="mt-0.5 text-[11px] text-slate-400 truncate">${item.tool}</p>
+                </div>
+              </button>
+            `;
+          }).join('');
+
+          const cur = PIPELINE_STEPS[activePipelineIdx];
+          document.getElementById('pipeline-sample-header').innerHTML =
+            (cur.id === 'publish' ? FB_SVG_BRAND : '') +
+            `<p class="font-mono text-[11px] font-medium text-indigo-300 truncate">${cur.sampleTitle}</p>`;
+          document.getElementById('pipeline-sample-body').textContent = cur.sampleBody;
+        }
+
+        window.selectPipelineNode = function (idx) {
+          activePipelineIdx = idx;
+          renderPipeline();
+          window.logVisitorEvent('pipeline_node_click', 'Inspected ' + PIPELINE_STEPS[idx].node);
+        };
+
+        window.nextPipelineNode = function () {
+          activePipelineIdx = (activePipelineIdx + 1) % PIPELINE_STEPS.length;
+          renderPipeline();
+        };
+
+        // Interactive Role-Fit Matcher
+        window.runRoleFitPreset = function (key, btn) {
+          document.querySelectorAll('.fit-chip').forEach((el) => {
+            el.classList.remove('border-indigo-300', 'bg-indigo-500', 'text-white');
+            el.classList.add('border-indigo-400/40', 'bg-slate-950/90', 'text-indigo-100');
+          });
+          if (btn) {
+            btn.classList.remove('border-indigo-400/40', 'bg-slate-950/90', 'text-indigo-100');
+            btn.classList.add('border-indigo-300', 'bg-indigo-500', 'text-white');
+          }
+          document.getElementById('fit-answer-box').textContent = FIT_RESPONSES[key];
+          window.logVisitorEvent('ai_fit_query', 'Checked preset: ' + key);
+        };
+
+        window.handleCustomFitSubmit = function (e) {
+          e.preventDefault();
+          const q = document.getElementById('fit-query-input').value.trim().toLowerCase();
+          if (!q) return;
+          window.logVisitorEvent('ai_fit_query', 'Queried fit: ' + q.slice(0, 50));
+          if (q.includes('ai') || q.includes('n8n') || q.includes('auto') || q.includes('groq') || q.includes('llm')) {
+            document.getElementById('fit-answer-box').textContent = FIT_RESPONSES['ai-automation'];
+          } else if (q.includes('growth') || q.includes('seo') || q.includes('market') || q.includes('revenue') || q.includes('monet')) {
+            document.getElementById('fit-answer-box').textContent = FIT_RESPONSES['growth-marketing'];
+          } else {
+            document.getElementById('fit-answer-box').textContent =
+              'Executive Role Fit Summary:\n• +60% Ad Revenue growth at Inshorts (Jharkhand state app) & independent ownership of 12 districts + 5 North Indian states.\n• Built an autonomous n8n + Groq LLM + Pollinations.ai + Meta Graph API pipeline saving ~90% manual production time.\n• Pursuing MBA in Marketing & Analytics (University of Delhi) + German Certification (Hansraj College).';
+          }
+        };
+
+        // Experience Filter & Scale Playbook
+        window.filterExperience = function (cat, btn) {
+          document.querySelectorAll('.exp-tab').forEach((el) => {
+            el.classList.remove('bg-white', 'text-slate-950', 'shadow-sm');
+            el.classList.add('text-slate-600');
+          });
+          btn.classList.add('bg-white', 'text-slate-950', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+          document.querySelectorAll('.exp-card').forEach((card) => {
+            card.style.display = cat === 'All' || card.getAttribute('data-exp-cat') === cat ? 'block' : 'none';
+          });
+        };
+
+        window.selectOpsPod = function (podId) {
+          const pod = OPS_PODS[podId];
+          document.getElementById('pod-scope').textContent = pod.scope;
+          document.getElementById('pod-details').innerHTML = pod.details.map((d) => `<li>• ${d}</li>`).join('');
+          const b1 = document.getElementById('pod-btn-jharkhand');
+          const b2 = document.getElementById('pod-btn-five-states');
+          [b1, b2].forEach((b) => {
+            b.classList.remove('bg-white', 'text-slate-950', 'shadow-sm');
+            b.classList.add('text-slate-600');
+          });
+          const activeBtn = podId === 'jharkhand' ? b1 : b2;
+          activeBtn.classList.add('bg-white', 'text-slate-950', 'shadow-sm');
+          activeBtn.classList.remove('text-slate-600');
+        };
+
+        // Skills Role Lens
+        window.applyRoleLens = function (lens, btn) {
+          document.querySelectorAll('.lens-tab').forEach((el) => {
+            el.classList.remove('bg-white', 'text-slate-950', 'shadow-sm');
+            el.classList.add('text-slate-600');
+          });
+          btn.classList.add('bg-white', 'text-slate-950', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+
+          document.querySelectorAll('.skill-card').forEach((card) => {
+            const title = card.getAttribute('data-skill-title') || '';
+            const match =
+              lens === 'All' ||
+              (lens === 'AI Automation' && title.includes('AI')) ||
+              (lens === 'Product Ops' && (title.includes('Growth') || title.includes('Languages'))) ||
+              (lens === 'Growth' && (title.includes('Growth') || title.includes('Marketing')));
+            card.classList.toggle('border-indigo-300', match);
+            card.classList.toggle('bg-white', match);
+            card.classList.toggle('opacity-60', !match);
+          });
+        };
+
+        // Custom Projects (LocalStorage)
+        function getCustomProjects() {
+          try {
+            return JSON.parse(localStorage.getItem(STORAGE_PROJECTS) || '[]');
+          } catch {
+            return [];
+          }
+        }
+
+        function renderExtraProjects() {
+          const grid = document.getElementById('extra-projects-grid');
+          const items = getCustomProjects();
+          if (!items.length) {
+            grid.classList.add('hidden');
+            grid.innerHTML = '';
+            return;
+          }
+          grid.classList.remove('hidden');
+          grid.innerHTML = items
+            .map((p) => {
+              const fb = isFacebookUrl(p.liveUrl);
+              return `
+                <article class="flex flex-col justify-between rounded-2xl border-2 border-indigo-200 bg-white p-6 shadow-md">
+                  <div>
+                    ${p.imageUrl ? `<div class="mb-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-100 aspect-[16/9]"><img src="${p.imageUrl}" alt="${escapeHtml(p.title)}" class="h-full w-full object-cover" /></div>` : ''}
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-xs font-semibold text-indigo-700">${escapeHtml(p.category)}</p>
+                      ${fb ? `<span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1877F2]">${FB_SVG_BRAND} Facebook Page</span>` : ''}
+                    </div>
+                    <h3 class="font-display mt-1.5 text-xl font-bold text-slate-950">${escapeHtml(p.title)}</h3>
+                    ${p.description ? `<p class="mt-3 text-sm leading-relaxed text-slate-700">${escapeHtml(p.description)}</p>` : ''}
+                  </div>
+                  ${
+                    p.liveUrl
+                      ? `<div class="no-print mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+                          <div class="flex items-center gap-2 min-w-0">
+                            ${fb ? FB_SVG_BRAND : ''}
+                            <span class="truncate font-mono text-xs text-slate-500">${escapeHtml(p.liveUrl.replace(/^https?:\/\/(www\.)?/, ''))}</span>
+                          </div>
+                          <a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white shadow-md whitespace-nowrap shrink-0 ${
+                              fb ? 'bg-[#1877F2] hover:bg-[#145DBF]' : 'bg-indigo-600 hover:bg-indigo-700'
+                            }">
+                            ${fb ? FB_SVG_ON_BLUE : ''}
+                            <span>${escapeHtml(p.liveButtonLabel || (fb ? 'View Facebook Page' : 'View Live Project'))}</span>
+                          </a>
+                        </div>`
+                      : ''
+                  }
+                </article>
+              `;
+            })
+            .join('');
+        }
+
+        window.handleProjectImageSelect = function (e) {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            pendingProjectImgData = typeof reader.result === 'string' ? reader.result : '';
+          };
+          reader.readAsDataURL(file);
+        };
+
+        window.saveCustomProject = function (e) {
+          e.preventDefault();
+          const title = document.getElementById('proj-title').value.trim();
+          if (!title) return;
+          const items = getCustomProjects();
+          items.unshift({
+            id: 'p_' + Date.now(),
+            title,
+            category: document.getElementById('proj-category').value.trim() || 'Featured Work',
+            liveUrl: document.getElementById('proj-url').value.trim(),
+            liveButtonLabel: document.getElementById('proj-btn-label').value.trim() || 'View Live Project',
+            description: document.getElementById('proj-desc').value.trim(),
+            imageUrl: pendingProjectImgData,
+          });
+          localStorage.setItem(STORAGE_PROJECTS, JSON.stringify(items));
+          pendingProjectImgData = '';
+          e.target.reset();
+          renderExtraProjects();
+          renderDashboard();
+        };
+
+        window.deleteCustomProject = function (id) {
+          const next = getCustomProjects().filter((p) => p.id !== id);
+          localStorage.setItem(STORAGE_PROJECTS, JSON.stringify(next));
+          renderExtraProjects();
+          renderDashboard();
+        };
+
+        // Recruiter Check-In
+        window.handleCheckinSubmit = function (e) {
+          e.preventDefault();
+          const checkin = {
+            name: document.getElementById('rec-name').value.trim(),
+            organization: document.getElementById('rec-org').value.trim(),
+            role: document.getElementById('rec-role').value.trim(),
+            email: document.getElementById('rec-email').value.trim(),
+            message: document.getElementById('rec-msg').value.trim(),
+            createdAt: new Date().toISOString(),
+          };
+          const sessions = getSessions();
+          const cur = sessions.find((s) => s.sessionId === SESSION_ID);
+          if (cur) {
+            cur.checkin = checkin;
+            cur.events.push({ type: 'checkin', label: `${checkin.name} (${checkin.organization})`, timestamp: new Date().toISOString() });
+            saveSessions(sessions);
+          }
+          document.getElementById('checkin-form').classList.add('hidden');
+          document.getElementById('checkin-success').classList.remove('hidden');
+        };
+
+        window.resetCheckinForm = function () {
+          document.getElementById('checkin-form').reset();
+          document.getElementById('checkin-success').classList.add('hidden');
+          document.getElementById('checkin-form').classList.remove('hidden');
+        };
+
+        // Dashboard Tabs & Rendering
+        window.setDashTab = function (name, btn) {
+          document.querySelectorAll('.dash-tab').forEach((el) => {
+            el.classList.remove('bg-white', 'text-slate-950', 'shadow-sm');
+            el.classList.add('text-slate-600');
+          });
+          btn.classList.add('bg-white', 'text-slate-950', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+          document.querySelectorAll('.dash-panel').forEach((p) => p.classList.add('hidden'));
+          document.getElementById('dash-panel-' + name).classList.remove('hidden');
+          if (name === 'links') window.updateLinkBuilder();
+        };
+
+        window.renderDashboard = function () {
+          const sessions = getSessions();
+          const checkins = sessions.filter((s) => s.checkin);
+          const downloads = sessions.reduce((acc, s) => acc + s.events.filter((ev) => ev.type === 'cv_download').length, 0);
+          const avgScroll = sessions.length
+            ? Math.round(sessions.reduce((acc, s) => acc + (s.maxScroll || 0), 0) / sessions.length)
+            : 0;
+
+          document.getElementById('dash-kpi-grid').innerHTML = [
+            { label: 'Sessions Logged', val: sessions.length },
+            { label: 'Avg Scroll Depth', val: avgScroll + '%' },
+            { label: 'CV PDF Downloads', val: downloads },
+            { label: 'Recruiter Notes', val: checkins.length },
+          ]
+            .map(
+              (k) =>
+                `<div class="rounded-xl border border-slate-200 bg-white p-5"><p class="text-xs font-medium text-slate-500">${k.label}</p><p class="mt-2 font-mono text-2xl font-semibold text-slate-950">${k.val}</p></div>`
+            )
+            .join('');
+
+          document.getElementById('dash-sessions-list').innerHTML = sessions
+            .slice(0, 12)
+            .map(
+              (s) => `
+                <div class="py-3 text-xs">
+                  <div class="flex items-center justify-between font-semibold text-slate-950">
+                    <span>${escapeHtml(s.checkin?.organization || s.companyTag || s.utmSource || 'Direct Visitor')}</span>
+                    <span class="font-mono text-slate-500">${s.device} · ${s.browser} · ${s.maxScroll}% scroll</span>
+                  </div>
+                  <p class="mt-1 text-slate-500">${new Date(s.startedAt).toLocaleString()} · Events: ${s.events.length}</p>
+                </div>`
+            )
+            .join('');
+
+          const cur = sessions[0] || { dwell: {} };
+          document.getElementById('dash-dwell-list').innerHTML = Object.entries(cur.dwell || {})
+            .map(
+              ([sec, secTime]) =>
+                `<div class="flex items-center justify-between text-xs"><span class="font-medium text-slate-700">${sec}</span><span class="font-mono text-slate-950">${secTime}s</span></div>`
+            )
+            .join('');
+
+          const customs = getCustomProjects();
+          document.getElementById('dash-custom-projects-list').innerHTML = customs.length
+            ? customs
+                .map(
+                  (p) => `
+                  <div class="py-3 flex items-center justify-between gap-3 text-xs">
+                    <div>
+                      <p class="font-semibold text-slate-950">${escapeHtml(p.title)}</p>
+                      <p class="text-slate-500">${escapeHtml(p.category)}</p>
+                    </div>
+                    <button type="button" onclick="deleteCustomProject('${p.id}')" class="rounded border border-slate-300 px-2.5 py-1 text-slate-600 hover:text-indigo-700">Delete</button>
+                  </div>`
+                )
+                .join('')
+            : '<p class="text-xs text-slate-500">No custom projects added yet.</p>';
+        };
+
+        window.clearLocalAnalytics = function () {
+          localStorage.removeItem(STORAGE_SESSIONS);
+          initVisit();
+          renderDashboard();
+        };
+
+        window.updateLinkBuilder = function () {
+          const base = window.location.origin + window.location.pathname;
+          const p = new URLSearchParams();
+          const c = document.getElementById('lb-company').value.trim();
+          const s = document.getElementById('lb-source').value.trim();
+          const r = document.getElementById('lb-role').value.trim();
+          if (c) p.set('company', c);
+          if (s) p.set('utm_source', s);
+          if (r) p.set('role', r);
+          document.getElementById('lb-output').textContent = base + (p.toString() ? '?' + p.toString() : '');
+        };
+
+        window.copyBuiltLink = function () {
+          const txt = document.getElementById('lb-output').textContent;
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        };
+
+        // HR Plain CV Popup
+        window.dismissPlainCvPopup = function () {
+          document.getElementById('hr-plain-cv-modal').classList.add('hidden');
+          try {
+            sessionStorage.setItem('avinash_plain_cv_prompt_seen', '1');
+          } catch {}
+        };
+
+        // Pure Client-Side Valid PDF 1.4 Generator (Zero External Libraries / Zero Server!)
+        window.downloadPlainCvPdf = function (sourceLabel) {
+          window.logVisitorEvent('cv_download', 'Downloaded Plain CV PDF (' + sourceLabel + ')');
+
+          const pdfSafe = (txt) =>
+            txt.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+
+          const lines = [
+            { text: 'AVINASH KUMAR', bold: true, size: 16, gap: 20 },
+            { text: 'Product Operations, Growth & AI Automation Specialist | 5+ Yrs Digital Ecosystem Experience', bold: true, size: 9.5, gap: 14 },
+            { text: 'Noida / Delhi NCR (Open to Relocation & Remote) | nil.avipriya717@gmail.com | +91 9560812732', bold: false, size: 8.8, gap: 12 },
+            { text: 'LinkedIn: https://www.linkedin.com/in/avinashh-kumar-53ba63163/', bold: false, size: 8.8, gap: 18 },
+
+            { text: 'EXECUTIVE SUMMARY', bold: true, size: 10.5, gap: 14 },
+            { text: 'Driving user engagement, ad monetization (+60% revenue growth), and AI-powered content workflows', bold: false, size: 9, gap: 12 },
+            { text: 'across high-scale consumer apps. Proven leadership managing multi-state operations & n8n automation.', bold: false, size: 9, gap: 17 },
+
+            { text: 'KEY BUSINESS IMPACT', bold: true, size: 10.5, gap: 14 },
+            { text: '* +60% Ad Revenue - Scaled state-app monetization via event-led ad planning at Inshorts.', bold: false, size: 9, gap: 12 },
+            { text: '* 6 States / 12 Districts - Managed digital ops, creator onboarding & editorial compliance.', bold: false, size: 9, gap: 12 },
+            { text: '* ~90% Time Saved - Built end-to-end autonomous AI publishing pipeline using n8n & LLMs.', bold: false, size: 9, gap: 12 },
+            { text: '* 5+ Years Experience - Proven track record across consumer tech, SEO, video & bilingual markets.', bold: false, size: 9, gap: 17 },
+
+            { text: 'FEATURED AI & AUTOMATION PROJECT', bold: true, size: 10.5, gap: 14 },
+            { text: 'Autonomous AI Content & Social Media Publishing Pipeline (Facebook: News As It Is)', bold: true, size: 9.2, gap: 12 },
+            { text: 'Live Facebook Page: https://www.facebook.com/newsasitis.co', bold: false, size: 8.8, gap: 12 },
+            { text: 'Stack: n8n | Groq LLM | Pollinations.ai | Meta Graph API | Prompt Engineering', bold: false, size: 8.8, gap: 12 },
+            { text: '* Automated real-time news fetching, 50-60 word Hindi summaries via Groq LLM & Facebook publishing.', bold: false, size: 9, gap: 12 },
+            { text: '* Integrated Pollinations.ai HTTP nodes for watermark-free AI artwork, cutting manual ops by ~90%.', bold: false, size: 9, gap: 17 },
+
+            { text: 'PROFESSIONAL EXPERIENCE', bold: true, size: 10.5, gap: 14 },
+            { text: 'Operations & Community Growth Specialist - Inshorts (Public App) | Apr 2022 - Aug 2025', bold: true, size: 9.2, gap: 12 },
+            { text: '* Boosted Jharkhand state-app ad revenue by 60% via strategic event-led ad planning.', bold: false, size: 9, gap: 12 },
+            { text: '* Led 12 districts solo in Jharkhand & oversaw content/creator ops across 5 North Indian states.', bold: false, size: 9, gap: 12 },
+            { text: 'Career Sabbatical - Full-Time Upskilling & AI Building | Sep 2025 - Present', bold: true, size: 9.2, gap: 12 },
+            { text: '* Pursuing MBA in Marketing & Analytics (4th Sem, DU) & German Certification (Hansraj College).', bold: false, size: 9, gap: 12 },
+            { text: 'Early Digital Marketing & Content Experience (TDS, Sportzwiki, Suryasamachar, TV100) | 2018 - 2022', bold: true, size: 9.2, gap: 12 },
+            { text: '* SEO strategy (Ahrefs, SEMrush) for US/UK clients; YouTube, Facebook & video editing (Premiere/FCP).', bold: false, size: 9, gap: 17 },
+
+            { text: 'SKILLS & TOOLS', bold: true, size: 10.5, gap: 14 },
+            { text: 'AI Automation: n8n, LLM Prompting (Groq, Gemini), Meta Graph API, Pollinations.ai', bold: false, size: 9, gap: 12 },
+            { text: 'Growth & Media: App Monetization, Creator Ops, Compliance/QA, Ahrefs, SEMrush, Premiere Pro, FCP', bold: false, size: 9, gap: 12 },
+            { text: 'Languages: English (Fluent), Hindi (Native), German (Certification in Progress)', bold: false, size: 9, gap: 17 },
+
+            { text: 'EDUCATION', bold: true, size: 10.5, gap: 14 },
+            { text: '* MBA in Marketing & Analytics (Pursuing, 4th Semester) - University of Delhi', bold: false, size: 9, gap: 12 },
+            { text: '* German Language Certification (Pursuing) - Hansraj College, University of Delhi', bold: false, size: 9, gap: 12 },
+            { text: '* B.A. in Journalism & Mass Communication - Himalayan University, Itanagar', bold: false, size: 9, gap: 12 },
+            { text: '* Senior Secondary (XII) & Secondary (X) - CBSE (English Medium)', bold: false, size: 9, gap: 12 },
+          ];
+
+          let y = 795;
+          let stream = 'BT\n';
+          for (const item of lines) {
+            const fontRef = item.bold ? '/F2' : '/F1';
+            stream += `${fontRef} ${item.size} Tf\n1 0 0 1 46 ${y} Tm\n(${pdfSafe(item.text)}) Tj\n`;
+            y -= item.gap;
+          }
+          stream += 'ET\n';
+
+          const encoder = new TextEncoder();
+          const objs = [
+            '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+            '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+            '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n',
+            '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+            '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+            `6 0 obj\n<< /Length ${encoder.encode(stream).length} >>\nstream\n${stream}endstream\nendobj\n`,
+          ];
+
+          let pdf = '%PDF-1.4\n';
+          const offsets = [0];
+          for (const obj of objs) {
+            offsets.push(encoder.encode(pdf).length);
+            pdf += obj;
+          }
+          const xrefStart = encoder.encode(pdf).length;
+          pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+          for (let i = 1; i < offsets.length; i++) {
+            pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+          }
+          pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+          const blob = new Blob([pdf], { type: 'application/pdf' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Avinash_Kumar_Plain_CV.pdf';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+
+        // Initialize Page
+        initVisit();
+        renderPipeline();
+        selectOpsPod('jharkhand');
+        renderExtraProjects();
+
+        setTimeout(() => {
+          try {
+            if (sessionStorage.getItem('avinash_plain_cv_prompt_seen') !== '1') {
+              document.getElementById('hr-plain-cv-modal').classList.remove('hidden');
+            }
+          } catch {
+            document.getElementById('hr-plain-cv-modal').classList.remove('hidden');
+          }
+        }, 2400);
+      })();
+    </script>
   </body>
 </html>
